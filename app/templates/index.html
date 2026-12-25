@@ -1,9 +1,8 @@
-
 {% extends 'main.html' %}
 {% load static %}
 
 {% block title %}
-    {% if site %}{{ site.site_name }}{% else %}ProjectPixel{% endif %}
+{% if site %}{{ site.site_name }}{% else %}ProjectPixel{% endif %}
 {% endblock %}
 
 {% block content %}
@@ -13,9 +12,7 @@
 
         <!-- Logo + Brand Name (Left Side) -->
         <a class="navbar-brand d-flex align-items-center gap-2" href="#home">
-            <img src="/media/projects/logo.png?v=3"
-                 alt="Project Pixel Logo"
-                 class="site-logo">
+            <img src="{% static 'images/logo.png' %}" alt="Project Pixel Logo" class="site-logo">
 
             <span class="brand-name">
                 Project<span>Pixel</span>
@@ -23,9 +20,7 @@
         </a>
 
         <!-- Mobile Toggle -->
-        <button class="navbar-toggler" type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#navbarMenu">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
             <span class="navbar-toggler-icon"></span>
         </button>
 
@@ -336,8 +331,7 @@
             <div class="col-lg-6 col-md-6">
                 <div class="project-card">
                     <div class="project-image">
-                        <img src="/media/projects/business.jpg"
-                             alt="Business Website">
+                        <img src="/media/projects/business.jpg" alt="Business Website">
                         <span class="project-category">Business Website</span>
                     </div>
                     <div class="project-info">
@@ -362,8 +356,7 @@
             <div class="col-lg-6 col-md-6">
                 <div class="project-card">
                     <div class="project-image">
-                        <img src="/media/projects/ecommerce.jpg"
-                             alt="E-commerce Website">
+                        <img src="/media/projects/ecommerce.jpg" alt="E-commerce Website">
                         <span class="project-category">E-commerce</span>
                     </div>
                     <div class="project-info">
@@ -388,8 +381,7 @@
             <div class="col-lg-6 col-md-6">
                 <div class="project-card">
                     <div class="project-image">
-                        <img src="/media/projects/college.jpg"
-                             alt="College Project">
+                        <img src="/media/projects/college.jpg" alt="College Project">
                         <span class="project-category">College Project</span>
                     </div>
                     <div class="project-info">
@@ -414,8 +406,7 @@
             <div class="col-lg-6 col-md-6">
                 <div class="project-card">
                     <div class="project-image">
-                        <img src="/media/projects/portfolio.jpg"
-                             alt="Personal Portfolio">
+                        <img src="/media/projects/portfolio.jpg" alt="Personal Portfolio">
                         <span class="project-category">Portfolio</span>
                     </div>
                     <div class="project-info">
@@ -525,16 +516,12 @@
                     <!-- Social Buttons -->
                     <div class="contact-social-buttons">
 
-                        <a href="https://wa.me/918428142252"
-                           target="_blank"
-                           class="whatsapp-btn">
+                        <a href="https://wa.me/918428142252" target="_blank" class="whatsapp-btn">
                             <i class="bi bi-whatsapp"></i>
                             WhatsApp
                         </a>
 
-                        <a href="https://www.instagram.com/project._.pixel/"
-                           target="_blank"
-                           class="instagram-btn">
+                        <a href="https://www.instagram.com/project._.pixel/" target="_blank" class="instagram-btn">
                             <i class="bi bi-instagram"></i>
                             Instagram
                         </a>
@@ -557,35 +544,25 @@
 
                             <div class="col-md-6">
                                 <label>Your Name</label>
-                                <input type="text"
-                                       id="customerName"
-                                       class="form-control"
-                                       placeholder="Enter your name"
-                                       required>
+                                <input type="text" id="customerName" class="form-control" placeholder="Enter your name"
+                                    required>
                             </div>
 
                             <div class="col-md-6">
                                 <label>Email Address</label>
-                                <input type="email"
-                                       id="customerEmail"
-                                       class="form-control"
-                                       placeholder="Enter your email"
-                                       required>
+                                <input type="email" id="customerEmail" class="form-control"
+                                    placeholder="Enter your email" required>
                             </div>
 
                             <div class="col-md-6">
                                 <label>Phone Number</label>
-                                <input type="tel"
-                                       id="customerPhone"
-                                       class="form-control"
-                                       placeholder="Enter phone number">
+                                <input type="tel" id="customerPhone" class="form-control"
+                                    placeholder="Enter phone number">
                             </div>
 
                             <div class="col-md-6">
                                 <label>Service Required</label>
-                                <select id="customerService"
-                                        class="form-select"
-                                        required>
+                                <select id="customerService" class="form-select" required>
                                     <option value="">Select a service</option>
                                     <option>Business Website</option>
                                     <option>E-commerce Website</option>
@@ -597,16 +574,12 @@
 
                             <div class="col-12">
                                 <label>Project Details</label>
-                                <textarea id="customerMessage"
-                                          class="form-control"
-                                          rows="5"
-                                          placeholder="Describe your project..."
-                                          required></textarea>
+                                <textarea id="customerMessage" class="form-control" rows="5"
+                                    placeholder="Describe your project..." required></textarea>
                             </div>
 
                             <div class="col-12">
-                                <button type="submit"
-                                        class="contact-submit">
+                                <button type="submit" class="contact-submit">
                                     Send Message
                                     <i class="bi bi-arrow-right"></i>
                                 </button>
@@ -624,16 +597,16 @@
 
 <!-- CONTACT FORM WHATSAPP SCRIPT -->
 <script>
-document.getElementById("contactForm").addEventListener("submit", function(e) {
-    e.preventDefault();
+    document.getElementById("contactForm").addEventListener("submit", function (e) {
+        e.preventDefault();
 
-    const name = document.getElementById("customerName").value.trim();
-    const email = document.getElementById("customerEmail").value.trim();
-    const phone = document.getElementById("customerPhone").value.trim();
-    const service = document.getElementById("customerService").value;
-    const message = document.getElementById("customerMessage").value.trim();
+        const name = document.getElementById("customerName").value.trim();
+        const email = document.getElementById("customerEmail").value.trim();
+        const phone = document.getElementById("customerPhone").value.trim();
+        const service = document.getElementById("customerService").value;
+        const message = document.getElementById("customerMessage").value.trim();
 
-    const text = `Hello Project Pixel!
+        const text = `Hello Project Pixel!
 
 Name: ${name}
 Email: ${email}
@@ -643,10 +616,10 @@ Service: ${service}
 Project Details:
 ${message}`;
 
-    const whatsappURL = "https://wa.me/918428142252?text=" + encodeURIComponent(text);
+        const whatsappURL = "https://wa.me/918428142252?text=" + encodeURIComponent(text);
 
-    window.open(whatsappURL, "_blank");
-});
+        window.open(whatsappURL, "_blank");
+    });
 </script>
 
 
