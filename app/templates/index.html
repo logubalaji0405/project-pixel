@@ -1,0 +1,653 @@
+
+{% extends 'main.html' %}
+{% load static %}
+
+{% block title %}
+    {% if site %}{{ site.site_name }}{% else %}ProjectPixel{% endif %}
+{% endblock %}
+
+{% block content %}
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+
+        <!-- Logo + Brand Name (Left Side) -->
+        <a class="navbar-brand d-flex align-items-center gap-2" href="#home">
+            <img src="/media/projects/logo.png?v=3"
+                 alt="Project Pixel Logo"
+                 class="site-logo">
+
+            <span class="brand-name">
+                Project<span>Pixel</span>
+            </span>
+        </a>
+
+        <!-- Mobile Toggle -->
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Menu (Right Side) -->
+        <div class="collapse navbar-collapse" id="navbarMenu">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="#home">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#about">About Us</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#projects">Projects</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#contact">Contact</a>
+                </li>
+
+                <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                    <a href="#contact" class="btn-primary-custom">
+                        Get Started
+                    </a>
+                </li>
+
+            </ul>
+        </div>
+
+    </div>
+</nav>
+
+
+<!-- ================= HOME SECTION ================= -->
+
+<section id="home" class="hero-section">
+
+    <div class="container">
+
+        <div class="row align-items-center">
+
+            <div class="col-lg-7">
+
+                <span class="hero-tag">
+                    <i class="bi bi-stars"></i>
+                    Welcome to Project Pixel
+                </span>
+
+                <h1>
+                    We Build Your
+                    <span>Digital Dreams.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Transform your ideas into reality with professional
+                    website development, college projects and personal
+                    portfolio solutions.
+                </p>
+
+                <div class="mt-4">
+
+                    <a href="#projects" class="btn-primary-custom">
+                        Explore Projects
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+
+                    <a href="#contact" class="btn-outline-custom ms-2">
+                        Contact Us
+                    </a>
+
+                </div>
+
+                <div class="hero-info mt-5">
+
+                    <div>
+                        <h3>Quality</h3>
+                        <p>Development</p>
+                    </div>
+
+                    <div>
+                        <h3>Creative</h3>
+                        <p>Design</p>
+                    </div>
+
+                    <div>
+                        <h3>Support</h3>
+                        <p>Assistance</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-5 text-center mt-5 mt-lg-0">
+
+                <div class="hero-image-box">
+
+                    <i class="bi bi-code-slash hero-icon"></i>
+
+                    <h3>Project Pixel</h3>
+
+                    <p>Build . Create . Innovate</p>
+
+                    <div class="code-line"></div>
+                    <div class="code-line short"></div>
+                    <div class="code-line"></div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= ABOUT SECTION ================= -->
+
+<!-- ABOUT SECTION -->
+<section class="about-section" id="about">
+    <div class="container">
+
+        <div class="section-heading text-center">
+            <span class="section-tag">ABOUT PROJECT PIXEL</span>
+            <h2>We Build Digital Experiences That Matter.</h2>
+            <p>
+                Turning your ideas into creative, modern and
+                user-friendly digital solutions.
+            </p>
+        </div>
+
+        <div class="row align-items-center g-5 mt-4">
+
+            <!-- About Content -->
+            <div class="col-lg-6">
+                <div class="about-content">
+                    <h3>Who We Are</h3>
+
+                    <p>
+                        Project Pixel is a creative web development
+                        service focused on building modern and
+                        responsive websites.
+                    </p>
+
+                    <p>
+                        We help businesses, students and individuals
+                        bring their ideas to life through professional
+                        website development and creative digital solutions.
+                    </p>
+
+                    <a href="#contact" class="btn-primary-custom">
+                        Let's Work Together
+                    </a>
+                </div>
+            </div>
+
+            <!-- About Cards -->
+            <div class="col-lg-6">
+                <div class="row g-3">
+
+                    <div class="col-6">
+                        <div class="about-card">
+                            <i class="bi bi-laptop"></i>
+                            <h5>Modern Design</h5>
+                            <p>Creative and attractive website layouts.</p>
+                        </div>
+                    </div>
+
+                    <div class="col-6">
+                        <div class="about-card">
+                            <i class="bi bi-phone"></i>
+                            <h5>Responsive</h5>
+                            <p>Works smoothly on mobile and desktop.</p>
+                        </div>
+                    </div>
+
+                    <div class="col-6">
+                        <div class="about-card">
+                            <i class="bi bi-code-slash"></i>
+                            <h5>Clean Code</h5>
+                            <p>Well-structured website development.</p>
+                        </div>
+                    </div>
+
+                    <div class="col-6">
+                        <div class="about-card">
+                            <i class="bi bi-lightbulb"></i>
+                            <h5>Creative Ideas</h5>
+                            <p>Turning your vision into reality.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ================= SERVICES SECTION ================= -->
+
+<!-- SERVICES SECTION -->
+<section class="services-section" id="services">
+    <div class="container">
+
+        <div class="section-heading text-center">
+            <span class="section-tag">WHAT WE OFFER</span>
+            <h2>Our Creative Services</h2>
+            <p>
+                We provide modern digital solutions to help
+                your ideas grow online.
+            </p>
+        </div>
+
+        <div class="row g-4 mt-4">
+
+            <!-- Service 1 -->
+            <div class="col-lg-3 col-md-6">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="bi bi-globe"></i>
+                    </div>
+                    <h4>Business Website</h4>
+                    <p>
+                        Professional and responsive websites
+                        to grow your business online.
+                    </p>
+                    <a href="#contact">Get Started <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <!-- Service 2 -->
+            <div class="col-lg-3 col-md-6">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="bi bi-cart3"></i>
+                    </div>
+                    <h4>E-commerce Website</h4>
+                    <p>
+                        Online shopping websites with modern
+                        product and store layouts.
+                    </p>
+                    <a href="#contact">Get Started <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <!-- Service 3 -->
+            <div class="col-lg-3 col-md-6">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="bi bi-mortarboard"></i>
+                    </div>
+                    <h4>College Projects</h4>
+                    <p>
+                        Creative academic and final-year
+                        project development support.
+                    </p>
+                    <a href="#contact">Get Started <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <!-- Service 4 -->
+            <div class="col-lg-3 col-md-6">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="bi bi-person-badge"></i>
+                    </div>
+                    <h4>Personal Portfolio</h4>
+                    <p>
+                        Build your personal brand with
+                        professional portfolio websites.
+                    </p>
+                    <a href="#contact">Get Started <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ================= PROJECTS SECTION ================= -->
+
+<!-- PROJECTS SECTION -->
+<section class="projects-section" id="projects">
+    <div class="container">
+
+        <div class="section-heading text-center">
+            <span class="section-tag">OUR WORK</span>
+            <h2>Explore Our Projects</h2>
+            <p>
+                Creative ideas transformed into modern
+                and professional digital experiences.
+            </p>
+        </div>
+
+        <div class="row g-4 mt-4">
+
+            <!-- Project 1 -->
+            <div class="col-lg-6 col-md-6">
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="/media/projects/business.jpg"
+                             alt="Business Website">
+                        <span class="project-category">Business Website</span>
+                    </div>
+                    <div class="project-info">
+                        <h4>Business Website</h4>
+                        <p>
+                            A modern and professional website
+                            designed to showcase business services.
+                        </p>
+                        <div class="project-tech">
+                            <span>HTML</span>
+                            <span>CSS</span>
+                            <span>Bootstrap</span>
+                        </div>
+                        <a href="#contact" class="project-link">
+                            View Project <i class="bi bi-arrow-up-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="col-lg-6 col-md-6">
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="/media/projects/ecommerce.jpg"
+                             alt="E-commerce Website">
+                        <span class="project-category">E-commerce</span>
+                    </div>
+                    <div class="project-info">
+                        <h4>Online Shopping Website</h4>
+                        <p>
+                            A clean online store design with
+                            attractive product displays.
+                        </p>
+                        <div class="project-tech">
+                            <span>HTML</span>
+                            <span>CSS</span>
+                            <span>JavaScript</span>
+                        </div>
+                        <a href="#contact" class="project-link">
+                            View Project <i class="bi bi-arrow-up-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="col-lg-6 col-md-6">
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="/media/projects/college.jpg"
+                             alt="College Project">
+                        <span class="project-category">College Project</span>
+                    </div>
+                    <div class="project-info">
+                        <h4>Student Project</h4>
+                        <p>
+                            Academic web applications with
+                            useful features and simple interfaces.
+                        </p>
+                        <div class="project-tech">
+                            <span>Python</span>
+                            <span>Django</span>
+                            <span>SQL</span>
+                        </div>
+                        <a href="#contact" class="project-link">
+                            View Project <i class="bi bi-arrow-up-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 4 -->
+            <div class="col-lg-6 col-md-6">
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="/media/projects/portfolio.jpg"
+                             alt="Personal Portfolio">
+                        <span class="project-category">Portfolio</span>
+                    </div>
+                    <div class="project-info">
+                        <h4>Personal Portfolio</h4>
+                        <p>
+                            A professional portfolio to showcase
+                            skills, experience and achievements.
+                        </p>
+                        <div class="project-tech">
+                            <span>HTML</span>
+                            <span>CSS</span>
+                            <span>JavaScript</span>
+                        </div>
+                        <a href="#contact" class="project-link">
+                            View Project <i class="bi bi-arrow-up-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="text-center mt-5">
+            <a href="#contact" class="btn-primary-custom">
+                Start Your Project
+                <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<!-- ================= CONTACT SECTION ================= -->
+
+<!-- CONTACT SECTION -->
+<section class="contact-section" id="contact">
+    <div class="container">
+
+        <!-- Heading -->
+        <div class="section-heading text-center">
+            <span class="section-tag">GET IN TOUCH</span>
+            <h2>Let's Build Something Amazing</h2>
+            <p>
+                Have a project in mind? Let's discuss your ideas
+                and turn them into reality.
+            </p>
+        </div>
+
+        <div class="row g-5 mt-4">
+
+            <!-- LEFT CONTACT DETAILS -->
+            <div class="col-lg-5">
+                <div class="contact-info">
+
+                    <h3>Let's Talk About Your Project</h3>
+
+                    <p>
+                        Looking for a professional website?
+                        Contact Project Pixel and let's bring
+                        your ideas to life.
+                    </p>
+
+                    <!-- WhatsApp -->
+                    <div class="contact-detail">
+                        <div class="contact-icon">
+                            <i class="bi bi-whatsapp"></i>
+                        </div>
+                        <div>
+                            <h5>WhatsApp</h5>
+                            <p>+91 84281 42252</p>
+                        </div>
+                    </div>
+
+                    <!-- Instagram -->
+                    <div class="contact-detail">
+                        <div class="contact-icon">
+                            <i class="bi bi-instagram"></i>
+                        </div>
+                        <div>
+                            <h5>Instagram</h5>
+                            <p>@project._.pixel</p>
+                        </div>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="contact-detail">
+                        <div class="contact-icon">
+                            <i class="bi bi-envelope"></i>
+                        </div>
+                        <div>
+                            <h5>Email</h5>
+                            <p>projectpixel2026@gmail.com</p>
+                        </div>
+                    </div>
+
+                    <!-- Working Hours -->
+                    <div class="contact-detail">
+                        <div class="contact-icon">
+                            <i class="bi bi-clock"></i>
+                        </div>
+                        <div>
+                            <h5>Working Hours</h5>
+                            <p>Monday - Saturday</p>
+                        </div>
+                    </div>
+
+                    <!-- Social Buttons -->
+                    <div class="contact-social-buttons">
+
+                        <a href="https://wa.me/918428142252"
+                           target="_blank"
+                           class="whatsapp-btn">
+                            <i class="bi bi-whatsapp"></i>
+                            WhatsApp
+                        </a>
+
+                        <a href="https://www.instagram.com/project._.pixel/"
+                           target="_blank"
+                           class="instagram-btn">
+                            <i class="bi bi-instagram"></i>
+                            Instagram
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- RIGHT CONTACT FORM -->
+            <div class="col-lg-7">
+                <div class="contact-form">
+
+                    <h3>Send Us a Message</h3>
+                    <p>Tell us about your project requirements.</p>
+
+                    <form id="contactForm">
+
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+                                <label>Your Name</label>
+                                <input type="text"
+                                       id="customerName"
+                                       class="form-control"
+                                       placeholder="Enter your name"
+                                       required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label>Email Address</label>
+                                <input type="email"
+                                       id="customerEmail"
+                                       class="form-control"
+                                       placeholder="Enter your email"
+                                       required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label>Phone Number</label>
+                                <input type="tel"
+                                       id="customerPhone"
+                                       class="form-control"
+                                       placeholder="Enter phone number">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label>Service Required</label>
+                                <select id="customerService"
+                                        class="form-select"
+                                        required>
+                                    <option value="">Select a service</option>
+                                    <option>Business Website</option>
+                                    <option>E-commerce Website</option>
+                                    <option>College Project</option>
+                                    <option>Personal Portfolio</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+
+                            <div class="col-12">
+                                <label>Project Details</label>
+                                <textarea id="customerMessage"
+                                          class="form-control"
+                                          rows="5"
+                                          placeholder="Describe your project..."
+                                          required></textarea>
+                            </div>
+
+                            <div class="col-12">
+                                <button type="submit"
+                                        class="contact-submit">
+                                    Send Message
+                                    <i class="bi bi-arrow-right"></i>
+                                </button>
+                            </div>
+
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT FORM WHATSAPP SCRIPT -->
+<script>
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("customerName").value.trim();
+    const email = document.getElementById("customerEmail").value.trim();
+    const phone = document.getElementById("customerPhone").value.trim();
+    const service = document.getElementById("customerService").value;
+    const message = document.getElementById("customerMessage").value.trim();
+
+    const text = `Hello Project Pixel!
+
+Name: ${name}
+Email: ${email}
+Phone: ${phone}
+Service: ${service}
+
+Project Details:
+${message}`;
+
+    const whatsappURL = "https://wa.me/918428142252?text=" + encodeURIComponent(text);
+
+    window.open(whatsappURL, "_blank");
+});
+</script>
+
+
+{% endblock %}
