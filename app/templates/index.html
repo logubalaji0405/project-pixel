@@ -641,58 +641,31 @@
                     <h3>Send Us a Message</h3>
                     <p>Tell us about your project requirements.</p>
 
-          
-<form method="POST" action="{% url 'home' %}#contact">
-    {% csrf_token %}
-    <input type="hidden" name="form_type" value="contact">
+          <form id="contactForm">
 
-    <div class="row g-3">
+    <input type="text" id="name"
+           placeholder="Your Name" required>
 
-        <div class="col-md-6">
-            <label>Your Name</label>
-            <input type="text" name="name" class="form-control"
-                   placeholder="Enter your name" required>
-        </div>
+    <input type="email" id="email"
+           placeholder="Your Email" required>
 
-        <div class="col-md-6">
-            <label>Email Address</label>
-            <input type="email" name="email" class="form-control"
-                   placeholder="Enter your email" required>
-        </div>
+    <input type="tel" id="phone"
+           placeholder="Your Phone" required>
 
-        <div class="col-md-6">
-            <label>Phone Number</label>
-            <input type="tel" name="phone" class="form-control"
-                   placeholder="Enter phone number">
-        </div>
+    <select id="service" required>
+        <option value="">Select Service</option>
+        <option value="Business Website">Business Website</option>
+        <option value="E-commerce Website">E-commerce Website</option>
+        <option value="College Project">College Project</option>
+        <option value="Personal Portfolio">Personal Portfolio</option>
+        <option value="Other">Other</option>
+    </select>
 
-        <div class="col-md-6">
-            <label>Service Required</label>
-            <select name="service" class="form-select" required>
-                <option value="">Select a service</option>
-                <option>Business Website</option>
-                <option>E-commerce Website</option>
-                <option>College Project</option>
-                <option>Personal Portfolio</option>
-                <option>Other</option>
-            </select>
-        </div>
+    <textarea id="message"
+              placeholder="Your Message" required></textarea>
 
-        <div class="col-12">
-            <label>Project Details</label>
-            <textarea name="message" class="form-control"
-                      rows="5" placeholder="Describe your project..."
-                      required></textarea>
-        </div>
+    <button type="submit">Send via WhatsApp</button>
 
-        <div class="col-12">
-            <button type="submit" class="contact-submit">
-                Send Message
-                <i class="bi bi-arrow-right"></i>
-            </button>
-        </div>
-
-    </div>
 </form>
 
                 </div>
