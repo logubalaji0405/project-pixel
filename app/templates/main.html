@@ -63,12 +63,6 @@ p {
    NAVBAR
 ===================================== */
 /* Logo */
-.site-logo {
-    width: 55px;
-    height: 55px;
-    object-fit: cover;
-    border-radius: 50%;
-}
 
 /* Brand Name */
 .brand-name {
@@ -79,6 +73,37 @@ p {
 
 .brand-name span {
     color: #00C8FF;
+}/* Navbar Logo */
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.navbar-brand img {
+    width: 45px;
+    height: 45px;
+    object-fit: cover;
+    border-radius: 50%;
+    transition: 0.3s ease;
+}
+
+.navbar-brand img:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 12px #00C8FF;
+}
+
+/* Mobile Logo */
+@media (max-width: 576px) {
+    .navbar-brand img {
+        width: 38px;
+        height: 38px;
+    }
+
+    .navbar-brand span {
+        font-size: 18px;
+    }
 }
 
 /* Navbar alignment */

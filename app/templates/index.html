@@ -12,7 +12,9 @@
 
         <!-- Logo + Brand Name (Left Side) -->
         <a class="navbar-brand d-flex align-items-center gap-2" href="#home">
-            <img src="{% static 'images/logo.png' %}" alt="Project Pixel Logo" class="site-logo">
+            {% load static %}
+
+<img src="{% static 'image/logo.png' %}" alt="Project Pixel Logo">
 
             <span class="brand-name">
                 Project<span>Pixel</span>
@@ -49,7 +51,7 @@
                 </li>
 
                 <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
-                    <a href="#contact" class="btn-primary-custom">
+                    <a href="#contactForm" class="btn-primary-custom">
                         Get Started
                     </a>
                 </li>
@@ -643,16 +645,16 @@
 
           <form id="contactForm">
 
-    <input type="text" id="name"
+    <input type="text" id="name" name="name"
            placeholder="Your Name" required>
 
-    <input type="email" id="email"
+    <input type="email" id="email" name="email"
            placeholder="Your Email" required>
 
-    <input type="tel" id="phone"
+    <input type="tel" id="phone" name="phone"
            placeholder="Your Phone" required>
 
-    <select id="service" required>
+    <select id="service" name="service" required>
         <option value="">Select Service</option>
         <option value="Business Website">Business Website</option>
         <option value="E-commerce Website">E-commerce Website</option>
@@ -661,10 +663,10 @@
         <option value="Other">Other</option>
     </select>
 
-    <textarea id="message"
+    <textarea id="message" name="message"
               placeholder="Your Message" required></textarea>
 
-    <button type="submit">Send via WhatsApp</button>
+    <button type="submit">ENQUIRY NOW</button>
 
 </form>
 
@@ -677,14 +679,24 @@
 
 <!-- CONTACT FORM WHATSAPP SCRIPT -->
 <script>
-    document.getElementById("contactForm").addEventListener("submit", function (e) {
+document.addEventListener("DOMContentLoaded", function () {
+    const contactForm = document.getElementById("contactForm");
+
+    if (!contactForm) return;
+
+    contactForm.addEventListener("submit", function (e) {
         e.preventDefault();
 
-        const name = document.getElementById("customerName").value.trim();
-        const email = document.getElementById("customerEmail").value.trim();
-        const phone = document.getElementById("customerPhone").value.trim();
-        const service = document.getElementById("customerService").value;
-        const message = document.getElementById("customerMessage").value.trim();
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const phone = document.getElementById("phone").value.trim();
+        const service = document.getElementById("service").value;
+        const message = document.getElementById("message").value.trim();
+
+        if (!name || !email || !phone || !service || !message) {
+            alert("Please fill all fields.");
+            return;
+        }
 
         const text = `Hello Project Pixel!
 
@@ -695,12 +707,27 @@ Service: ${service}
 
 Project Details:
 ${message}`;
-
         const whatsappURL = "https://wa.me/918428142252?text=" + encodeURIComponent(text);
 
         window.open(whatsappURL, "_blank");
     });
+});
 </script>
 
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const navLinks = document.querySelectorAll(".navbar-nav .nav-link");
+    const navbarCollapse = document.querySelector(".navbar-collapse");
+
+    navLinks.forEach(function (link) {
+        link.addEventListener("click", function () {
+            if (navbarCollapse.classList.contains("show")) {
+                const bsCollapse = bootstrap.Collapse.getOrCreateInstance(navbarCollapse);
+                bsCollapse.hide();
+            }
+        });
+    });
+});
+</script>
 
 {% endblock %}

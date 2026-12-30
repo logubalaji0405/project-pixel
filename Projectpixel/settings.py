@@ -23,7 +23,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-8%+w!wi&nw#1&!$5^4=b*(tyyyrqf%wo7k^2qx3z&0q=u0c%wt'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = True
 
 ALLOWED_HOSTS = [
     "project-pixel-iota.vercel.app",
@@ -122,20 +122,10 @@ USE_TZ = True
 STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
+STATICFILES_DIRS = [
+    BASE_DIR / "app" / "static",
+]
 
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
-import os
-
-EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
-
-EMAIL_HOST = "smtp.gmail.com"
-EMAIL_PORT = 587
-EMAIL_USE_TLS = True
-
-EMAIL_HOST_USER = os.environ.get("balajiibm45@gmail.com")
-EMAIL_HOST_PASSWORD = os.environ.get("uuziqexnwrkpqawl")
-
-DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
-CONTACT_NOTIFICATION_EMAIL = os.environ.get("balajiibm45@gmail.com")
