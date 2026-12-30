@@ -1,6 +1,7 @@
 
 import logging
-
+from django.core.mail import send_mail
+from django.conf import settings
 from django.shortcuts import render, redirect
 from django.contrib import messages
 
@@ -72,7 +73,23 @@ def home(request):
                     "message": message,
                     "createdAt": firestore.SERVER_TIMESTAMP,
                 })
+                send_mail(
+    subject=f"New Project Pixel Enquiry - {service}",
+    message=f"""
+New customer enquiry received!
 
+Name: {name}
+Email: {email}
+Phone: {phone}
+Service: {service}
+
+Message:
+{message}
+""",
+    from_email=settings.DEFAULT_FROM_EMAIL,
+    recipient_list=[settings.CONTACT_NOTIFICATION_EMAIL],
+    fail_silently=True,
+)
                 messages.success(
                     request,
                     "Your message was submitted successfully!"
