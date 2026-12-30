@@ -272,6 +272,110 @@ p {
     color: var(--secondary);
 }
 
+/* CONTACT SECTION */
+#contact {
+    padding: 90px 0;
+    background: #050B18;
+    color: #ffffff;
+}
+
+#contact .section-title {
+    color: #ffffff;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+#contact .section-subtitle {
+    color: #B9C9E8;
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+/* CONTACT FORM */
+#contactForm {
+    background: #071D3B;
+    padding: 35px;
+    border: 1px solid #12345B;
+    border-radius: 18px;
+    max-width: 650px;
+    margin: auto;
+    box-shadow: 0 10px 35px rgba(0, 123, 255, 0.08);
+}
+
+/* INPUTS */
+#contactForm input,
+#contactForm select,
+#contactForm textarea {
+    width: 100%;
+    padding: 15px 17px;
+    margin-bottom: 18px;
+    background: #050B18;
+    border: 1px solid #12345B;
+    border-radius: 10px;
+    color: #ffffff;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s ease;
+    box-sizing: border-box;
+}
+
+#contactForm input::placeholder,
+#contactForm textarea::placeholder {
+    color: #8EA5C8;
+}
+
+#contactForm select {
+    cursor: pointer;
+}
+
+#contactForm select option {
+    background: #071D3B;
+    color: #ffffff;
+}
+
+#contactForm textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+/* INPUT FOCUS */
+#contactForm input:focus,
+#contactForm select:focus,
+#contactForm textarea:focus {
+    border-color: #087BFF;
+    box-shadow: 0 0 0 3px rgba(8, 123, 255, 0.15);
+}
+
+/* WHATSAPP BUTTON */
+#contactForm button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #087BFF, #00C8FF);
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#contactForm button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 200, 255, 0.3);
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 576px) {
+    #contact {
+        padding: 60px 15px;
+    }
+
+    #contactForm {
+        padding: 22px;
+    }
+}
+
 
 /* ABOUT SECTION */
 .about-section {
