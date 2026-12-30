@@ -1,73 +1,120 @@
-from django.shortcuts import render
 
-
-def home(request):
-    return render(request, "index.html")
+import logging
 
 from django.shortcuts import render, redirect
 from django.contrib import messages
 
-from .models import (
-    SiteSettings,
-    HeroSection,
-    Technology,
-    Service,
-    Project,
-    AboutSection,
-    AboutFeature,
-    ProcessStep,
-    PricingPlan,
-    ContactMessage,
-)
+from firebase_admin import firestore
+
+from .firebase_config import get_firestore_client
+
+logger = logging.getLogger(__name__)
 
 
 def home(request):
 
+    # Handle form submissions
     if request.method == "POST":
-        ContactMessage.objects.create(
-            name=request.POST.get("name", "").strip(),
-            email=request.POST.get("email", "").strip(),
-            service=request.POST.get("service", "").strip(),
-            message=request.POST.get("message", "").strip(),
+
+        form_type = request.POST.get("form_type")
+
+        try:
+            db = get_firestore_client()
+
+            # FEEDBACK FORM
+            if form_type == "feedback":
+
+                name = request.POST.get("name", "").strip()
+                rating = request.POST.get("rating", "")
+                message = request.POST.get("message", "").strip()
+
+                try:
+                    rating = int(rating)
+                except (ValueError, TypeError):
+                    rating = 0
+
+                if not name or not message or not 1 <= rating <= 5:
+                    messages.error(request, "Please enter valid feedback.")
+                    return redirect("/#feedback")
+
+                db.collection("feedback").add({
+                    "name": name,
+                    "rating": rating,
+                    "message": message,
+                    "createdAt": firestore.SERVER_TIMESTAMP,
+                })
+
+                messages.success(
+                    request,
+                    "Thank you for your feedback!"
+                )
+
+                return redirect("/#feedback")
+
+            # CONTACT FORM
+            elif form_type == "contact":
+
+                name = request.POST.get("name", "").strip()
+                email = request.POST.get("email", "").strip()
+                phone = request.POST.get("phone", "").strip()
+                service = request.POST.get("service", "").strip()
+                message = request.POST.get("message", "").strip()
+
+                if not name or not email or not service or not message:
+                    messages.error(request, "Please fill all required fields.")
+                    return redirect("/#contact")
+
+                db.collection("contacts").add({
+                    "name": name,
+                    "email": email,
+                    "phone": phone,
+                    "service": service,
+                    "message": message,
+                    "createdAt": firestore.SERVER_TIMESTAMP,
+                })
+
+                messages.success(
+                    request,
+                    "Your message was submitted successfully!"
+                )
+
+                return redirect("/#contact")
+
+        except Exception:
+            logger.exception("Firebase form submission failed")
+            messages.error(
+                request,
+                "Unable to submit right now. Please try again later."
+            )
+
+            return redirect("/#feedback" if form_type == "feedback" else "/#contact")
+
+    # GET: Display feedback
+    feedbacks = []
+
+    try:
+        db = get_firestore_client()
+
+        documents = (
+            db.collection("feedback")
+            .order_by("createdAt", direction=firestore.Query.DESCENDING)
+            .limit(30)
+            .stream()
         )
 
-        messages.success(request, "Your message was submitted successfully!")
-        return redirect("home")
+        for document in documents:
+            data = document.to_dict()
 
-    context = {
-        "site": SiteSettings.objects.first(),
+            feedbacks.append({
+                "name": data.get("name", ""),
+                "rating": data.get("rating", 0),
+                "message": data.get("message", ""),
+                "created_at": data.get("createdAt"),
+            })
 
-        "hero": HeroSection.objects.filter(
-            is_active=True
-        ).first(),
+    except Exception:
+        logger.exception("Unable to load Firebase feedback")
 
-        "technologies": Technology.objects.filter(
-            is_active=True
-        ).order_by("order"),
-
-        "services": Service.objects.filter(
-            is_active=True
-        ).order_by("order"),
-
-        "projects": Project.objects.filter(
-            is_active=True
-        ).order_by("order"),
-
-        "about": AboutSection.objects.filter(
-            is_active=True
-        ).first(),
-
-        "about_features": AboutFeature.objects.filter(
-            is_active=True
-        ).order_by("order"),
-
-        "process_steps": ProcessStep.objects.filter(
-            is_active=True
-        ).order_by("order"),
-
-        "pricing_plans": PricingPlan.objects.filter(
-            is_active=True
-        ).order_by("order").prefetch_related("features"),
-    }
-
-    return render(request, "index.html", context)
+    return render(request, "index.html", {
+        "feedbacks": feedbacks
+    })
