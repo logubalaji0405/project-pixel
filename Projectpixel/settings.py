@@ -27,6 +27,7 @@ DEBUG = True
 
 ALLOWED_HOSTS = [
     "project-pixel-iota.vercel.app",
+    ".vercel.app",
     "localhost",
     "127.0.0.1",
 ]
